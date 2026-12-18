@@ -126,6 +126,7 @@ def test_permissions_for_all_three_roles(wiki):
     assert [node["name"] for node in tree] == ["docs"]
     assert tree[0]["children"][0]["page"]["path"] == "/docs/nlp"
     assert wiki.post("/api/pages", headers=reader, json=PUBLIC).status_code == 403
+    assert wiki.post("/api/preview", headers=reader, json={"content": "Черновик"}).status_code == 403
     assert wiki.put("/api/pages/docs/nlp", headers=reader, json=PUBLIC).status_code == 403
     assert wiki.delete("/api/pages/docs/nlp", headers=reader).status_code == 403
     assert wiki.put("/api/pages/docs/nlp", headers=editor, json=PUBLIC).status_code == 200
