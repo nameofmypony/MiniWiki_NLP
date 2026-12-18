@@ -1,0 +1,5 @@
+argon2-cffi==25.1.0
+fastapi==0.168.3
+markdown-it-py==4.4.0
+nh3==0.3.8
+uvicorn==0.58.0

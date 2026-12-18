@@ -1,0 +1,14 @@
+services:
+  wiki:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      MINIWIKI_ADMIN_USERNAME: ${MINIWIKI_ADMIN_USERNAME:-admin}
+      MINIWIKI_ADMIN_PASSWORD: ${MINIWIKI_ADMIN_PASSWORD:?Set MINIWIKI_ADMIN_PASSWORD in .env or in the environment}
+      MINIWIKI_DB: /data/miniwiki.sqlite3
+    volumes:
+      - wiki-data:/data
+
+volumes:
+  wiki-data:

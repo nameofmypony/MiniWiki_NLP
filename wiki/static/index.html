@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MiniWiki</title>
+  <script defer src="/static/wiki.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.5 system-ui, sans-serif; color: #17283e; background: #f3f6fa; margin: 0; }
+    header, main { max-width: 1160px; margin: auto; padding: 1rem; }
+    header, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+    header h1 { margin: 0 auto 0 0; }
+    section, aside { background: white; padding: 1.15rem; border: 1px solid #d5e0ec; border-radius: .65rem; }
+    #login { max-width: 380px; }
+    #workspace { display: grid; grid-template-columns: minmax(230px, 30%) minmax(0, 1fr); gap: 1rem; }
+    #editor, #users, #article { margin-bottom: 1rem; }
+    label { display: block; margin-bottom: .65rem; }
+    input, textarea, select, button { font: inherit; padding: .38rem .55rem; border: 1px solid #8394ab; border-radius: .3rem; }
+    label input, textarea, select { display: block; width: 100%; }
+    button { cursor: pointer; background: #e8f1fc; color: #133b6b; }
+    button:hover { background: #d7e8fc; }
+    a { color: #174e90; cursor: pointer; }
+    h2, h3 { margin-top: 0; }
+    #tree ul, #results ul { padding-left: 1.2rem; }
+    #notice { color: #265a33; }
+    #notice.error { color: #a01828; }
+    #page-path, #page-tags, #tree, #results { overflow-wrap: anywhere; }
+    .markdown { overflow-wrap: anywhere; }
+    .markdown pre { overflow: auto; background: #eef2f8; padding: .65rem; }
+    .markdown img { max-width: 100%; }
+    [hidden] { display: none !important; }
+    @media (max-width: 720px) { #workspace { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>MiniWiki</h1>
+    <a href="/docs" target="_blank" rel="noopener">REST API</a>
+    <span id="identity"></span>
+    <button id="logout" hidden>Выйти</button>
+  </header>
+  <main>
+    <p id="notice" role="status" hidden></p>
+    <section id="login">
+      <h2>Вход</h2>
+      <form id="login-form">
+        <label>Имя пользователя <input name="username" autocomplete="username" required></label>
+        <label>Пароль <input name="password" type="password" autocomplete="current-password" required></label>
+        <button>Войти</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <aside>
+        <h2>Навигация</h2>
+        <div class="actions">
+          <button id="new-page" hidden>Новая страница</button>
+          <button id="export" hidden>Скачать Markdown (ZIP)</button>
+        </div>
+        <div id="tree"></div>
+        <h3>Поиск</h3>
+        <form id="search-form">
+          <label>Заголовок или текст <input name="q" type="search"></label>
+          <label>Тег <input name="tag" type="search" placeholder="public"></label>
+          <button>Найти</button>
+        </form>
+        <div id="results"></div>
+      </aside>
+      <div>
+        <section id="article" hidden>
+          <h2 id="page-title"></h2>
+          <p><code id="page-path"></code></p>
+          <p id="page-tags"></p>
+          <div class="actions" id="page-actions" hidden>
+            <button id="edit">Редактировать</button>
+            <button id="delete">Удалить</button>
+          </div>
+          <div class="markdown" id="page-content"></div>
+        </section>
+        <section id="editor" hidden>
+          <h2 id="editor-title"></h2>
+          <form id="editor-form">
+            <label>Путь <input name="path" maxlength="180" placeholder="/docs/nlp" required></label>
+            <label>Заголовок <input name="title" maxlength="150" required></label>
+            <label>Теги через запятую <input name="tags" placeholder="public, nlp"></label>
+            <label>Markdown <textarea name="content" rows="9" maxlength="100000"></textarea></label>
+            <div class="actions">
+              <button>Сохранить</button>
+              <button id="preview" type="button">Предпросмотр</button>
+              <button id="cancel" type="button">Отмена</button>
+            </div>
+          </form>
+          <div id="preview-content" class="markdown"></div>
+        </section>
+        <section id="users" hidden>
+          <h2>Создать пользователя</h2>
+          <form id="user-form">
+            <label>Имя <input name="username" required pattern="[a-z0-9][a-z0-9_\-]{1,39}"></label>
+            <label>Пароль <input name="password" required type="password" minlength="8" maxlength="128" autocomplete="new-password"></label>
+            <label>Роль <select name="role"><option>editor</option><option>reader</option></select></label>
+            <button>Создать</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
